@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#173d32">
+  <meta name="description" content="БібліоСвіт — електронна бібліотека ліцею. Каталог книг, новинки, події та читацький квиток.">
+  <title>БібліоСвіт — бібліотека ліцею</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="announcement">
+    <span class="announcement-dot"></span>
+    Простір знань, натхнення та нових відкриттів
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="БібліоСвіт — на головну">
+        <span class="brand-mark">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M7 11.5C13.5 9 19 10 24 14v25c-5-4-10.5-5-17-2.5z"></path>
+            <path d="M41 11.5C34.5 9 29 10 24 14v25c5-4 10.5-5 17-2.5z"></path>
+            <path d="M24 14v25"></path>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <strong>БібліоСвіт</strong>
+          <small>БІБЛІОТЕКА ЛІЦЕЮ</small>
+        </span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Відкрити меню" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav">
+        <a href="#home">Головна</a>
+        <a href="#catalog">Каталог</a>
+        <a href="#newBooks">Новинки</a>
+        <a href="#events">Події</a>
+        <a href="#reader">Читачам</a>
+      </nav>
+
+      <a class="header-button" href="#catalog">Знайти книгу <span>↗</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-pattern"></div>
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <div class="eyebrow"><span></span> ТВОЯ БІБЛІОТЕКА НОВИХ МОЖЛИВОСТЕЙ</div>
+          <h1>Відкривай світ<br>через <em>книги.</em></h1>
+          <p>Місце, де кожна сторінка відкриває нові ідеї, а кожна книга наближає до мрій.</p>
+          <div class="hero-actions">
+            <a class="button button-gold" href="#catalog">Переглянути каталог <span>→</span></a>
+            <a class="text-link" href="#reader">Я — читач <span>↗</span></a>
+          </div>
+          <div class="hero-note">
+            <span class="note-icon">✦</span>
+            <span>Читай. Досліджуй. Надихайся.</span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-orbit orbit-one"></div>
+          <div class="hero-orbit orbit-two"></div>
+          <div class="hero-image-frame">
+            <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1000&q=85" alt="Затишна бібліотека з книжковими полицями">
+          </div>
+          <div class="hero-floating-card">
+            <span class="floating-star">✦</span>
+            <div>
+              <strong>Твоя наступна</strong>
+              <span>улюблена книга чекає</span>
+            </div>
+          </div>
+          <div class="hero-round-label">READ<br>MORE<br>✳</div>
+        </div>
+      </div>
+      <div class="hero-bottom-line"></div>
+    </section>
+
+    <section class="quick-info">
+      <div class="container quick-info-inner">
+        <div class="quick-info-item">
+          <span class="quick-icon">01</span>
+          <div><strong>Обирай</strong><small>Знаходь книги у каталозі</small></div>
+        </div>
+        <div class="quick-info-item">
+          <span class="quick-icon">02</span>
+          <div><strong>Бронюй</strong><small>Залишай заявку онлайн</small></div>
+        </div>
+        <div class="quick-info-item">
+          <span class="quick-icon">03</span>
+          <div><strong>Читай</strong><small>Відкривай нові світи</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section catalog-section" id="catalog">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow dark-eyebrow"><span></span> КНИЖКОВА КОЛЕКЦІЯ</div>
+            <h2>Знайди свою<br><em>наступну історію.</em></h2>
+          </div>
+          <p class="section-description">Переглядай доступні видання, відкривай нові жанри та обирай книгу, яка захопить саме тебе.</p>
+        </div>
+
+        <div class="catalog-toolbar">
+          <div class="search-wrap">
+            <span class="search-icon">⌕</span>
+            <input type="search" id="searchInput" placeholder="Назва книги або автор..." aria-label="Пошук книг">
+            <kbd>⌕</kbd>
+          </div>
+          <div class="toolbar-selects">
+            <select id="genreFilter" aria-label="Фільтр за жанром">
+              <option value="">Усі жанри</option>
+            </select>
+            <select id="statusFilter" aria-label="Фільтр за статусом">
+              <option value="">Усі статуси</option>
+              <option value="Вільна">Вільні</option>
+              <option value="Заброньована">Заброньовані</option>
+            </select>
+            <select id="sortSelect" aria-label="Сортування книг">
+              <option value="title">За назвою</option>
+              <option value="author">За автором</option>
+              <option value="year-desc">Спочатку новіші</option>
+              <option value="year-asc">Спочатку старіші</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="catalog-meta">
+          <span id="bookCount">Завантаження каталогу...</span>
+          <button class="subtle-button" id="refreshBooks" type="button">↻ Оновити каталог</button>
+        </div>
+
+        <div class="loading-state" id="booksLoading">
+          <span class="loader"></span>
+          <p>Завантажуємо книжкову колекцію...</p>
+        </div>
+
+        <div class="error-state" id="booksError" hidden>
+          <span class="error-symbol">!</span>
+          <div>
+            <strong>Не вдалося завантажити каталог</strong>
+            <p id="booksErrorText"></p>
+            <button class="subtle-button" id="retryBooks" type="button">Спробувати ще раз ↻</button>
+          </div>
+        </div>
+
+        <div class="empty-state" id="booksEmpty" hidden>
+          <span>⌕</span>
+          <h3>Книг не знайдено</h3>
+          <p>Спробуй змінити пошуковий запит або фільтри.</p>
+          <button class="button button-dark" id="emptyReset" type="button">Скинути фільтри</button>
+        </div>
+
+        <div class="books-grid" id="booksGrid"></div>
+
+        <div class="catalog-footer">
+          <span>Кожна книга — нова можливість.</span>
+          <button class="text-link" id="resetFilters" type="button">Скинути фільтри ↗</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="new-section" id="newBooks">
+      <div class="container">
+        <div class="new-section-heading">
+          <div>
+            <div class="eyebrow"><span></span> СВІЖІ НАДХОДЖЕННЯ</div>
+            <h2>Новинки, які<br><em>варті уваги.</em></h2>
+          </div>
+          <a href="#catalog" class="button button-outline-light">Усі книги <span>→</span></a>
+        </div>
+        <div class="new-books-grid" id="newBooksGrid"></div>
+        <div class="new-books-empty" id="newBooksEmpty" hidden>Нові надходження з'являться тут.</div>
+      </div>
+    </section>
+
+    <section class="section events-section" id="events">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow dark-eyebrow"><span></span> ЖИТТЯ БІБЛІОТЕКИ</div>
+            <h2>Події, що<br><em>об'єднують.</em></h2>
+          </div>
+          <p class="section-description">Зустрічі, читацькі клуби, тематичні виставки та інші цікаві події нашої бібліотеки.</p>
+        </div>
+
+        <div class="loading-state" id="eventsLoading">
+          <span class="loader"></span>
+          <p>Завантажуємо події...</p>
+        </div>
+
+        <div class="error-state" id="eventsError" hidden>
+          <span class="error-symbol">!</span>
+          <div>
+            <strong>Не вдалося завантажити події</strong>
+            <p id="eventsErrorText"></p>
+            <button class="subtle-button" id="retryEvents" type="button">Спробувати ще раз ↻</button>
+          </div>
+        </div>
+
+        <div class="events-grid" id="eventsGrid"></div>
+        <div class="events-empty" id="eventsEmpty" hidden>Наразі запланованих подій немає.</div>
+      </div>
+    </section>
+
+    <section class="reader-section" id="reader">
+      <div class="container reader-layout">
+        <div class="reader-content">
+          <div class="eyebrow"><span></span> ТВОЯ ЧИТАЦЬКА ІСТОРІЯ</div>
+          <h2>Бібліотека<br>починається <em>з тебе.</em></h2>
+          <p>Зареєструйся як читач, отримай свій читацький квиток та користуйся можливостями бібліотеки.</p>
+          <div class="reader-actions">
+            <button class="button button-gold" id="showTicketForm" type="button">Створити квиток <span>→</span></button>
+            <a class="reader-secondary-link" id="openReaderForm" href="https://docs.google.com/forms/d/e/1FAIpQLScujYTGhTPI5K5qSzURN6AFy1p6p4Sq0XT4Rogw0zu412PI2A/viewform?usp=dialog" target="_blank" rel="noopener noreferrer">Реєстрація читача ↗</a>
+          </div>
+        </div>
+        <div class="reader-card-scene">
+          <div class="reader-decoration"></div>
+          <div class="sample-ticket">
+            <div class="sample-ticket-top">
+              <span>БІБЛІОСВІТ</span>
+              <span>LIBRARY CARD</span>
+            </div>
+            <div class="sample-ticket-book">✳</div>
+            <div class="sample-ticket-bottom">
+              <span>ЧИТАЦЬКИЙ КВИТОК</span>
+              <strong>Твоя історія починається тут</strong>
+              <small>READ · EXPLORE · DISCOVER</small>
+            </div>
+          </div>
+          <span class="reader-sparkle sparkle-one">✦</span>
+          <span class="reader-sparkle sparkle-two">✧</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="quote-section">
+      <div class="container quote-inner">
+        <span class="quote-mark">“</span>
+        <blockquote>Книга — це мрія, яку ти тримаєш у руках.</blockquote>
+        <span class="quote-caption">НЕХАЙ КОЖЕН ДЕНЬ БУДЕ НОВОЮ СТОРІНКОЮ</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <a class="brand footer-brand" href="#home">
+        <span class="brand-mark">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M7 11.5C13.5 9 19 10 24 14v25c-5-4-10.5-5-17-2.5z"></path>
+            <path d="M41 11.5C34.5 9 29 10 24 14v25c5-4 10.5-5 17-2.5z"></path>
+            <path d="M24 14v25"></path>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <strong>БібліоСвіт</strong>
+          <small>БІБЛІОТЕКА ЛІЦЕЮ</small>
+        </span>
+      </a>
+      <p>Простір, де знання стають натхненням.</p>
+      <div class="footer-links">
+        <a href="#catalog">Каталог</a>
+        <a href="#events">Події</a>
+        <a href="#reader">Читачам</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 БібліоСвіт. Усі права захищені.</span>
+      <a href="#home">На початок ↑</a>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Повернутися нагору">↑</button>
+
+  <div class="modal-backdrop" id="bookModal" aria-hidden="true">
+    <div class="modal modal-book" role="dialog" aria-modal="true" aria-label="Інформація про книгу">
+      <button class="modal-close" type="button" data-close="bookModal" aria-label="Закрити">×</button>
+      <div id="bookModalContent"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="bookingModal" aria-hidden="true">
+    <div class="modal booking-modal" role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
+      <button class="modal-close" type="button" data-close="bookingModal" aria-label="Закрити">×</button>
+      <div class="modal-eyebrow">ЗАМОВЛЕННЯ КНИГИ</div>
+      <h2 id="bookingTitle">Забронювати <em>книгу.</em></h2>
+      <p class="modal-description">Перевір дані книги та заповни форму бронювання.</p>
+      <div class="booking-book-info">
+        <span>Обрана книга</span>
+        <strong id="bookingBookTitle"></strong>
+        <small id="bookingBookId"></small>
+      </div>
+      <form id="bookingForm">
+        <label for="bookingReaderName">ПІБ читача</label>
+        <input type="text" id="bookingReaderName" required maxlength="120" placeholder="Введи своє ім'я та прізвище">
+        <label for="bookingCardNumber">Номер читацького квитка</label>
+        <input type="text" id="bookingCardNumber" required maxlength="40" placeholder="Наприклад, LIB-2026-001">
+        <button class="button button-dark button-full" type="submit">Перейти до бронювання ↗</button>
+      </form>
+      <p class="form-note">Після відправлення заявки статус книги оновлюється в каталозі після внесення змін до таблиці.</p>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="ticketGenerator" aria-hidden="true">
+    <div class="modal ticket-modal" role="dialog" aria-modal="true" aria-labelledby="ticketTitle">
+      <button class="modal-close" type="button" id="closeTicketForm" aria-label="Закрити">×</button>
+      <div class="modal-eyebrow">РЕЄСТРАЦІЯ ЧИТАЧА</div>
+      <h2 id="ticketTitle">Створи свій <em>квиток.</em></h2>
+      <p class="modal-description">Заповни дані, щоб сформувати електронний читацький квиток.</p>
+
+      <form id="ticketForm">
+        <label for="readerName">ПІБ</label>
+        <input type="text" id="readerName" required maxlength="120" placeholder="Ім'я та прізвище">
+        <label for="readerClass">Клас</label>
+        <input type="text" id="readerClass" required maxlength="20" placeholder="Наприклад, 11-А">
+        <button class="button button-dark button-full" type="submit">Створити квиток ↗</button>
+      </form>
+
+      <div class="ticket-result" id="ticketResult" hidden>
+        <div class="generated-ticket" id="ticketPreview">
+          <div class="generated-ticket-head">
+            <div>
+              <span>БІБЛІОТЕКА ЛІЦЕЮ</span>
+              <strong>БібліоСвіт</strong>
+            </div>
+            <span class="generated-ticket-symbol">✳</span>
+          </div>
+          <div class="generated-ticket-body">
+            <div class="ticket-reader-data">
+              <span>ЧИТАЧ</span>
+              <strong id="ticketNameOut"></strong>
+              <span>КЛАС</span>
+              <strong id="ticketClassOut"></strong>
+              <span>НОМЕР КВИТКА</span>
+              <strong class="ticket-number" id="ticketNumberOut"></strong>
+              <span>ДАТА СТВОРЕННЯ</span>
+              <strong id="ticketDateOut"></strong>
+            </div>
+            <div class="ticket-qr-wrap">
+              <div id="ticketQr"></div>
+              <small>QR-КОД КВИТКА</small>
+            </div>
+          </div>
+          <div class="generated-ticket-foot">READ · EXPLORE · DISCOVER</div>
+        </div>
+        <p class="ticket-warning">Номер створюється у цьому браузері. Він не гарантує глобальної унікальності та не замінює офіційну реєстрацію в бібліотеці.</p>
+        <div class="ticket-actions">
+          <button class="button button-dark" id="downloadTicket" type="button">Зберегти PNG ↓</button>
+          <button class="button button-light" id="printTicket" type="button">Друк</button>
+          <button class="button button-light" id="copyTicket" type="button">Копіювати номер</button>
+        </div>
+        <a class="form-registration-link" id="ticketReaderFormLink" href="https://docs.google.com/forms/d/e/1FAIpQLScujYTGhTPI5K5qSzURN6AFy1p6p4Sq0XT4Rogw0zu412PI2A/viewform?usp=dialog" target="_blank" rel="noopener noreferrer">Зареєструватися в бібліотеці через Google Forms ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
